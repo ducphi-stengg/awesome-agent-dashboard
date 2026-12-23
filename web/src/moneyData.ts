@@ -31,7 +31,8 @@ export function parseAmount(s: string): { value: number; error?: undefined } | {
   return value > 0 ? { value } : { error: "the amount must be above 0" };
 }
 export type Rate = { name: string; buy: number | null; transfer: number | null; sell: number | null; sellCash?: number | null };
-// One manual sync of Vietcombank's feed (worker/index.ts returns everything but id and savedAt).
+// One manual sync of Vietcombank's feed (the removed price Worker returned everything but id and savedAt; with no
+// Worker, the /api/fx and /api/gold routes below no longer answer, so a sync fails and the saved rows stay as they are).
 export type FxSnapshot = {
   id: string;
   sourceId?: string; // "vcb" or "hsbc"; missing on the first Vietcombank syncs
